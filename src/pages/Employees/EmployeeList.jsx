@@ -222,9 +222,7 @@ export default function EmployeeList() {
     setSelectedEmployees([]);
   };
 
-  /* =====================================================
-     PAGE SIZE
-  ===================================================== */
+  /*  PAGE SIZE */
 
   const handlePageSizeChange = (value) => {
     setPageSize(Number(value));

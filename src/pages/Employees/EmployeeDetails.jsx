@@ -12,6 +12,7 @@ import {
   CalendarDays,
   MapPin,
   ShieldCheck,
+  CreditCard,
 } from "lucide-react";
 
 import { useEmployees } from "../../context/EmployeeContext";
@@ -28,28 +29,31 @@ export default function EmployeeDetails() {
     );
   }, [employees, id]);
 
+  /* =========================================================
+     EMPLOYEE NOT FOUND
+  ========================================================= */
+
   if (!employee) {
     return (
       <div className="w-full min-w-0">
-        <div className="mb-5">
-          <button
-            type="button"
-            onClick={() => navigate("/employees")}
-            className="
-              inline-flex
-              items-center
-              gap-2
-              text-sm
-              font-semibold
-              text-gray-500
-              transition
-              hover:text-[#16A34A]
-            "
-          >
-            <ArrowLeft size={17} />
-            Back to Employees
-          </button>
-        </div>
+        <button
+          type="button"
+          onClick={() => navigate("/employees")}
+          className="
+            mb-5
+            inline-flex
+            items-center
+            gap-2
+            text-sm
+            font-semibold
+            text-gray-500
+            transition
+            hover:text-[#16A34A]
+          "
+        >
+          <ArrowLeft size={17} />
+          Back to Employees
+        </button>
 
         <div
           className="
@@ -78,7 +82,7 @@ export default function EmployeeDetails() {
               text-gray-400
             "
           >
-            <User size={25} />
+            <User size={24} />
           </div>
 
           <h2 className="mt-4 text-lg font-bold text-gray-800">
@@ -94,10 +98,7 @@ export default function EmployeeDetails() {
             onClick={() => navigate("/employees")}
             className="
               mt-5
-              inline-flex
               h-10
-              items-center
-              justify-center
               rounded-xl
               bg-[#16A34A]
               px-5
@@ -115,12 +116,54 @@ export default function EmployeeDetails() {
     );
   }
 
+  /* =========================================================
+     DATA
+  ========================================================= */
+
   const fullName =
     employee.fullName ||
     employee.name ||
     "Unnamed Employee";
 
+  const employeeId =
+    employee.employeeId ||
+    employee.empId ||
+    employee.id ||
+    "—";
+
   const status = employee.status || "Active";
+
+  const designation =
+    employee.designation ||
+    employee.position ||
+    employee.jobTitle ||
+    "—";
+
+  const department =
+    employee.department || "—";
+
+  const role =
+    employee.role || "—";
+
+  const email =
+    employee.email || "—";
+
+  const phone =
+    employee.phone || "—";
+
+  const joiningDate =
+    employee.joiningDate ||
+    employee.dateOfJoining ||
+    "—";
+
+  const manager =
+    employee.reportingManager ||
+    employee.manager ||
+    "—";
+
+  /* =========================================================
+     INITIALS
+  ========================================================= */
 
   const getInitials = (name) => {
     const words = String(name)
@@ -128,10 +171,14 @@ export default function EmployeeDetails() {
       .split(/\s+/)
       .filter(Boolean);
 
-    if (!words.length) return "EM";
+    if (words.length === 0) {
+      return "EM";
+    }
 
     if (words.length === 1) {
-      return words[0].slice(0, 2).toUpperCase();
+      return words[0]
+        .substring(0, 2)
+        .toUpperCase();
     }
 
     return (
@@ -140,8 +187,14 @@ export default function EmployeeDetails() {
     ).toUpperCase();
   };
 
+  /* =========================================================
+     STATUS CLASS
+  ========================================================= */
+
   const getStatusClass = (value) => {
-    switch (String(value).toLowerCase()) {
+    switch (
+      String(value).toLowerCase()
+    ) {
       case "active":
         return "bg-green-50 text-green-700";
 
@@ -162,44 +215,61 @@ export default function EmployeeDetails() {
   return (
     <div className="w-full min-w-0">
 
-      {/* HEADER */}
+      {/* =====================================================
+          HEADER
+      ===================================================== */}
+
       <div className="mb-5">
+        <button
+          type="button"
+          onClick={() => navigate("/employees")}
+          className="
+            mb-3
+            inline-flex
+            items-center
+            gap-2
+            text-sm
+            font-semibold
+            text-gray-500
+            transition
+            hover:text-[#16A34A]
+          "
+        >
+          <ArrowLeft size={17} />
+          Back to Employees
+        </button>
+
         <div
           className="
             flex
             flex-col
             gap-4
             sm:flex-row
-            sm:items-center
+            sm:items-end
             sm:justify-between
           "
         >
           <div>
-            <button
-              type="button"
-              onClick={() => navigate("/employees")}
+            <h1
               className="
-                mb-3
-                inline-flex
-                items-center
-                gap-2
-                text-sm
-                font-semibold
-                text-gray-500
-                transition
-                hover:text-[#16A34A]
+                text-xl
+                font-bold
+                text-gray-900
+                sm:text-2xl
               "
             >
-              <ArrowLeft size={17} />
-              Back to Employees
-            </button>
-
-            <h1 className="text-xl font-bold text-gray-900 sm:text-2xl">
               Employee Details
             </h1>
 
-            <p className="mt-1 text-xs text-gray-500 sm:text-sm">
-              View employee profile and employment information.
+            <p
+              className="
+                mt-1
+                text-xs
+                text-gray-500
+                sm:text-sm
+              "
+            >
+              View complete employee information.
             </p>
           </div>
 
@@ -208,6 +278,7 @@ export default function EmployeeDetails() {
             className="
               inline-flex
               h-10
+              w-full
               items-center
               justify-center
               gap-2
@@ -220,6 +291,7 @@ export default function EmployeeDetails() {
               shadow-sm
               transition
               hover:bg-[#15803D]
+              sm:w-auto
             "
           >
             <Edit3 size={17} />
@@ -228,7 +300,10 @@ export default function EmployeeDetails() {
         </div>
       </div>
 
-      {/* PROFILE CARD */}
+      {/* =====================================================
+          PROFILE HEADER
+      ===================================================== */}
+
       <div
         className="
           overflow-hidden
@@ -256,6 +331,8 @@ export default function EmployeeDetails() {
               sm:items-center
             "
           >
+            {/* AVATAR */}
+
             <div
               className="
                 flex
@@ -274,7 +351,9 @@ export default function EmployeeDetails() {
               {getInitials(fullName)}
             </div>
 
-            <div className="min-w-0">
+            {/* NAME */}
+
+            <div className="min-w-0 flex-1">
               <div
                 className="
                   flex
@@ -283,7 +362,13 @@ export default function EmployeeDetails() {
                   gap-2
                 "
               >
-                <h2 className="text-xl font-bold text-gray-900">
+                <h2
+                  className="
+                    text-xl
+                    font-bold
+                    text-gray-900
+                  "
+                >
                   {fullName}
                 </h2>
 
@@ -302,21 +387,63 @@ export default function EmployeeDetails() {
                 </span>
               </div>
 
-              <p className="mt-1 text-sm text-gray-400">
-                {employee.employeeId ||
-                  employee.empId ||
-                  employee.id ||
-                  "—"}
+              <p
+                className="
+                  mt-1
+                  text-sm
+                  text-gray-400
+                "
+              >
+                Employee ID: {employeeId}
               </p>
             </div>
           </div>
         </div>
 
-        {/* BASIC INFORMATION */}
+        {/* =================================================
+            QUICK CONTACT
+        ================================================= */}
+
+        <div
+          className="
+            grid
+            grid-cols-1
+            gap-3
+            border-b
+            border-gray-100
+            p-5
+            sm:grid-cols-2
+            sm:p-6
+            xl:grid-cols-3
+          "
+        >
+          <QuickContact
+            icon={<Mail size={17} />}
+            label="Email"
+            value={email}
+          />
+
+          <QuickContact
+            icon={<Phone size={17} />}
+            label="Phone"
+            value={phone}
+          />
+
+          <QuickContact
+            icon={<BriefcaseBusiness size={17} />}
+            label="Designation"
+            value={designation}
+          />
+        </div>
+
+        {/* =================================================
+            PERSONAL INFORMATION
+        ================================================= */}
+
         <div className="p-5 sm:p-6">
           <SectionTitle
             icon={<User size={17} />}
-            title="Basic Information"
+            title="Personal Information"
           />
 
           <div
@@ -354,21 +481,31 @@ export default function EmployeeDetails() {
             />
 
             <InfoItem
+              icon={<User size={16} />}
+              label="Gender"
+              value={employee.gender}
+            />
+
+            <InfoItem
               icon={<MapPin size={16} />}
               label="Address"
               value={employee.address}
             />
-
-            <InfoItem
-              icon={<ShieldCheck size={16} />}
-              label="Status"
-              value={status}
-            />
           </div>
         </div>
 
-        {/* EMPLOYMENT INFORMATION */}
-        <div className="border-t border-gray-100 p-5 sm:p-6">
+        {/* =================================================
+            EMPLOYMENT INFORMATION
+        ================================================= */}
+
+        <div
+          className="
+            border-t
+            border-gray-100
+            p-5
+            sm:p-6
+          "
+        >
           <SectionTitle
             icon={<BriefcaseBusiness size={17} />}
             title="Employment Information"
@@ -385,60 +522,72 @@ export default function EmployeeDetails() {
             "
           >
             <InfoItem
+              icon={<CreditCard size={16} />}
+              label="Employee ID"
+              value={employeeId}
+            />
+
+            <InfoItem
               icon={<BriefcaseBusiness size={16} />}
               label="Designation"
-              value={
-                employee.designation ||
-                employee.role ||
-                employee.position
-              }
+              value={designation}
             />
 
             <InfoItem
               icon={<Building2 size={16} />}
               label="Department"
-              value={employee.department}
+              value={department}
             />
 
             <InfoItem
               icon={<ShieldCheck size={16} />}
               label="Role"
-              value={employee.role}
+              value={role}
             />
 
             <InfoItem
               icon={<User size={16} />}
               label="Reporting Manager"
-              value={
-                employee.reportingManager ||
-                employee.manager
-              }
+              value={manager}
             />
 
             <InfoItem
               icon={<CalendarDays size={16} />}
               label="Joining Date"
-              value={
-                employee.joiningDate ||
-                employee.dateOfJoining
-              }
+              value={joiningDate}
             />
 
             <InfoItem
               icon={<BriefcaseBusiness size={16} />}
-              label="Employee Type"
+              label="Employment Type"
               value={
-                employee.employeeType ||
-                employee.employmentType
+                employee.employmentType ||
+                employee.employeeType
               }
+            />
+
+            <InfoItem
+              icon={<ShieldCheck size={16} />}
+              label="Status"
+              value={status}
             />
           </div>
         </div>
 
-        {/* LOCATION */}
-        <div className="border-t border-gray-100 p-5 sm:p-6">
+        {/* =================================================
+            WORK INFORMATION
+        ================================================= */}
+
+        <div
+          className="
+            border-t
+            border-gray-100
+            p-5
+            sm:p-6
+          "
+        >
           <SectionTitle
-            icon={<MapPin size={17} />}
+            icon={<Building2 size={17} />}
             title="Work Information"
           />
 
@@ -459,6 +608,12 @@ export default function EmployeeDetails() {
             />
 
             <InfoItem
+              icon={<Building2 size={16} />}
+              label="Office Location"
+              value={employee.officeLocation}
+            />
+
+            <InfoItem
               icon={<MapPin size={16} />}
               label="City"
               value={employee.city}
@@ -475,16 +630,64 @@ export default function EmployeeDetails() {
               label="Pincode"
               value={employee.pincode}
             />
-
-            <InfoItem
-              icon={<Building2 size={16} />}
-              label="Office Location"
-              value={employee.officeLocation}
-            />
           </div>
         </div>
 
-        {/* ACTIONS */}
+        {/* =================================================
+            BANK INFORMATION
+        ================================================= */}
+
+        {(employee.bankName ||
+          employee.accountNumber ||
+          employee.ifscCode) && (
+          <div
+            className="
+              border-t
+              border-gray-100
+              p-5
+              sm:p-6
+            "
+          >
+            <SectionTitle
+              icon={<CreditCard size={17} />}
+              title="Bank Information"
+            />
+
+            <div
+              className="
+                mt-4
+                grid
+                grid-cols-1
+                gap-4
+                sm:grid-cols-2
+                xl:grid-cols-3
+              "
+            >
+              <InfoItem
+                icon={<Building2 size={16} />}
+                label="Bank Name"
+                value={employee.bankName}
+              />
+
+              <InfoItem
+                icon={<CreditCard size={16} />}
+                label="Account Number"
+                value={employee.accountNumber}
+              />
+
+              <InfoItem
+                icon={<CreditCard size={16} />}
+                label="IFSC Code"
+                value={employee.ifscCode}
+              />
+            </div>
+          </div>
+        )}
+
+        {/* =================================================
+            FOOTER ACTIONS
+        ================================================= */}
+
         <div
           className="
             flex
@@ -550,7 +753,10 @@ export default function EmployeeDetails() {
    SECTION TITLE
 ========================================================= */
 
-function SectionTitle({ icon, title }) {
+function SectionTitle({
+  icon,
+  title,
+}) {
   return (
     <div className="flex items-center gap-2">
       <div
@@ -568,9 +774,83 @@ function SectionTitle({ icon, title }) {
         {icon}
       </div>
 
-      <h3 className="text-sm font-bold text-gray-800">
+      <h3
+        className="
+          text-sm
+          font-bold
+          text-gray-800
+        "
+      >
         {title}
       </h3>
+    </div>
+  );
+}
+
+/* =========================================================
+   QUICK CONTACT
+========================================================= */
+
+function QuickContact({
+  icon,
+  label,
+  value,
+}) {
+  return (
+    <div
+      className="
+        flex
+        min-w-0
+        items-center
+        gap-3
+        rounded-xl
+        border
+        border-gray-100
+        bg-gray-50
+        p-3
+      "
+    >
+      <div
+        className="
+          flex
+          h-9
+          w-9
+          shrink-0
+          items-center
+          justify-center
+          rounded-lg
+          bg-white
+          text-[#16A34A]
+        "
+      >
+        {icon}
+      </div>
+
+      <div className="min-w-0">
+        <p
+          className="
+            text-[10px]
+            font-bold
+            uppercase
+            tracking-wide
+            text-gray-400
+          "
+        >
+          {label}
+        </p>
+
+        <p
+          className="
+            mt-0.5
+            truncate
+            text-sm
+            font-semibold
+            text-gray-700
+          "
+        >
+          {value || "—"}
+        </p>
+      </div>
     </div>
   );
 }
@@ -579,7 +859,11 @@ function SectionTitle({ icon, title }) {
    INFO ITEM
 ========================================================= */
 
-function InfoItem({ icon, label, value }) {
+function InfoItem({
+  icon,
+  label,
+  value,
+}) {
   return (
     <div
       className="

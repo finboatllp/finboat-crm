@@ -22,6 +22,14 @@ import EmployeeList from "../pages/Employees/EmployeeList";
 import AddEmployee from "../pages/Employees/AddEmployee";
 import EditEmployee from "../pages/Employees/EditEmployee";
 import EmployeeDetails from "../pages/Employees/EmployeeDetails";
+import AttendanceList from "../pages/Attendance/AttendanceList";
+import AttendanceDetails from "../pages/Attendance/AttendanceDetails";
+import AttendanceEdit from "../pages/Attendance/AttendanceEdit";
+import AttendanceAdd from "../pages/Attendance/AttendanceAdd";
+import AttendanceReports from "../pages/Attendance/AttendanceReports";
+import AttendanceCalendar from "../pages/Attendance/AttendanceCalendar";
+
+
 
 
 export default function AppRoutes() {
@@ -48,48 +56,15 @@ export default function AppRoutes() {
         element={<ResetPassword />}
       />
 
-      {/* 
-          CRM
-    */}
 
+      {/* CRM */}
       <Route element={<MainLayout />}>
-
-        <Route
-          path="/dashboard"
-          element={<Dashboard />}
-        />  
-
-        {/* {/* <Route
-  path="/customers"
-  element={<Customers />} */}
-
-      
-       <Route
-          path="/leads"
-          element={<Leads />}
-        />
-        <Route
-  path="/leads/:id"
-  element={<LeadDetails />}
-/>
-
-        <Route
-  path="/leads/add"
-  element={<AddLead />}
-/> 
-<Route
-  path="/leads/:id/edit"
-  element={<EditLead />}
-/>
-   
-   <Route
-  path="/leads/:id/edit"
-  element={<LeadEdit />}
-/>
- <Route
-            path="/leads"
-            element={<LeadList />}
-          />
+        <Route path="/dashboard" element={<Dashboard />} />
+        <Route path="/leads" element={<Leads />} />
+        <Route path="/leads/:id" element={<LeadDetails />} />
+        <Route path="/leads/add" element={<AddLead />} />
+        <Route path="/leads/:id/edit" element={<EditLead />} />
+        <Route path="/leads/list" element={<LeadList />} />
       </Route>
 
 
@@ -128,6 +103,39 @@ export default function AppRoutes() {
   element={<EmployeeDetails />}
 
    />
+
+<Route element={<MainLayout />}>
+
+   <Route
+  path="/attendance"
+  element={<AttendanceList />}
+/>
+
+<Route
+  path="/attendance/:id"
+  element={<AttendanceDetails />}
+/>
+<Route
+  path="/attendance/:id/edit"
+  element={<AttendanceEdit />}
+/>
+
+<Route
+  path="/attendance/add"
+  element={<AttendanceAdd />}
+/>
+
+<Route
+  path="/attendance/reports"
+  element={<AttendanceReports />}
+/>
+
+<Route
+  path="/attendance/calendar"
+  element={<AttendanceCalendar />}
+/>
+
+</Route>
 
       <Route
         path="/"

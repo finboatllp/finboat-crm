@@ -5,6 +5,8 @@ import App from "./App";
 import { LeadProvider } from "./context/LeadContext";
 import { CustomerProvider } from "./context/CustomerContext";
 import { EmployeeProvider } from "./context/EmployeeContext";
+import { AttendanceProvider } from "./context/AttendanceContext";
+
 import "./index.css";
 
 ReactDOM.createRoot(
@@ -14,7 +16,9 @@ ReactDOM.createRoot(
     <EmployeeProvider>
     <LeadProvider>
       <CustomerProvider>
+         <AttendanceProvider>
         <App />
+        </AttendanceProvider>
       </CustomerProvider>
     </LeadProvider>
     </EmployeeProvider>
